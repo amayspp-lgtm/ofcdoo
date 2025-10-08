@@ -1,0 +1,719 @@
+/* Warna-warna tema dan properti dasar */
+:root {
+    --primary-color: #5d0362; /* Ungu gelap */
+    --secondary-color: #9d2bba; /* Ungu violet */
+    --accent-color: #ffeb3b; /* Kuning cerah untuk aksen */
+    --text-light: #f0f0f0;
+    --text-dark: #333;
+    --bg-dark: #1a1a2e; /* Background sangat gelap */
+    --card-bg: #2d2d44;
+}
+
+/* General Styling */
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* --- Efek Hiasan --- */
+.overlay-blur {
+    position: absolute;
+    top: -50px;
+    left: -50px;
+    width: 200px;
+    height: 200px;
+    background: var(--secondary-color);
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.3;
+    animation: move-blur 15s infinite alternate ease-in-out;
+    z-index: 1;
+}
+
+.overlay-gradient {
+    position: absolute;
+    bottom: -50px;
+    right: -50px;
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(135deg, rgba(255, 235, 59, 0.5), rgba(255, 235, 59, 0));
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: move-gradient 20s infinite alternate-reverse ease-in-out;
+    z-index: 1;
+}
+
+@keyframes move-blur {
+    from { transform: translate(0, 0); }
+    to { transform: translate(100px, 150px); }
+}
+
+@keyframes move-gradient {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(-100px, -100px) scale(1.1); }
+}
+
+/* --- CSS untuk Single Page Application (SPA) --- */
+.page {
+    display: none;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Penyesuaian layout agar halaman tidak tumpang tindih */
+.dashboard-hero {
+    min-height: 100vh;
+}
+.packages-page, .detail-produk-page, .konfirmasi-page, .pembayaran-page {
+    min-height: calc(100vh - 8rem);
+}
+
+/* --- Header & Navigasi --- */
+.header {
+    background-color: rgba(0, 0, 0, 0.4);
+    padding: 1rem 0;
+    position: absolute;
+    width: 100%;
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.nav-logo {
+    display: none;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--accent-color);
+}
+
+/* --- Main Section (Dashboard Hero) --- */
+.dashboard-hero {
+    background: linear-gradient(135deg, var(--bg-dark) 0%, #3a0040 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-container {
+    max-width: 700px;
+    width: 100%;
+    z-index: 10;
+}
+
+.logo-container {
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.circular-logo {
+    width: 120px;
+    height: 120px;
+    background-color: var(--secondary-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 25px rgba(157, 43, 186, 0.5);
+    margin-bottom: 0.5rem;
+    animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 25px rgba(157, 43, 186, 0.5); }
+    50% { box-shadow: 0 0 40px rgba(157, 43, 186, 0.8); }
+    100% { box-shadow: 0 0 25px rgba(157, 43, 186, 0.5); }
+}
+
+.circular-logo i {
+    font-size: 3.5rem;
+    color: var(--accent-color);
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin: 0;
+    letter-spacing: 2px;
+    color: var(--text-light);
+}
+
+.hero-content h2 {
+    font-size: 1.8rem;
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.hero-content .tagline {
+    font-size: 1rem;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 1rem 0 2rem;
+}
+
+.summary-points {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.9rem;
+}
+
+.summary-points span {
+    background-color: rgba(157, 43, 186, 0.3);
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.cta-button {
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    padding: 1rem 2rem;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 50px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 5px 15px rgba(255, 235, 59, 0.4);
+}
+
+.cta-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 235, 59, 0.6);
+}
+
+/* --- CSS Khusus Halaman Produk --- */
+.packages-page {
+    padding-top: 8rem;
+    padding-bottom: 4rem;
+    position: relative;
+    z-index: 2;
+    flex-direction: column;
+}
+
+.page-title-section {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 3rem;
+}
+
+.page-title {
+    font-size: 2.5rem;
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.package-group {
+    max-width: 1200px;
+    margin: 0 auto 4rem;
+    padding: 0 1rem;
+}
+
+.group-title {
+    font-size: 2rem;
+    color: var(--accent-color);
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.package-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.package-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    border: 2px solid transparent;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.package-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--secondary-color);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.package-card.featured {
+    background-color: #3a0040;
+    border-color: var(--secondary-color);
+    transform: scale(1.05);
+    position: relative;
+    z-index: 10;
+}
+
+.package-card.featured:hover {
+    transform: scale(1.08) translateY(-8px);
+}
+
+.package-card h3 {
+    font-size: 1.5rem;
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+}
+
+.package-card .price {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 1.5rem;
+}
+
+.features-list {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.features-list li {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 0.7rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.features-list li i {
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+}
+
+.buy-button {
+    display: block;
+    width: 100%;
+    padding: 0.8rem;
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.buy-button:hover {
+    background-color: #ffe02e;
+    transform: scale(1.02);
+}
+
+/* --- CSS Khusus Halaman Detail Produk --- */
+.detail-produk-page {
+    padding-top: 8rem;
+    padding-bottom: 4rem;
+    min-height: 100vh;
+    display: none; /* Awalnya tersembunyi, diganti flex oleh JS */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+}
+
+.detail-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 3rem 2rem;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    position: relative;
+    z-index: 10;
+}
+
+.detail-card .title {
+    font-size: 2rem;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+}
+
+.detail-price {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 2rem;
+}
+
+.detail-features {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.detail-features li {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.detail-features li i {
+    color: var(--secondary-color);
+    font-size: 1.2rem;
+}
+
+.detail-card .cta-button {
+    margin-top: 1rem;
+    display: block;
+    width: 100%;
+}
+
+/* --- CSS Khusus Halaman Konfirmasi & Pembayaran --- */
+.konfirmasi-page, .pembayaran-page {
+    padding-top: 8rem;
+    padding-bottom: 4rem;
+    min-height: 100vh;
+    display: none; /* Awalnya tersembunyi, diganti flex oleh JS */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+}
+
+.konfirmasi-card, .pembayaran-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 3rem 2rem;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    position: relative;
+    z-index: 10;
+}
+
+.konfirmasi-card .title, .pembayaran-card .title {
+    font-size: 2rem;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+}
+
+.konfirmasi-card .title i, .pembayaran-card .title i {
+    color: var(--secondary-color);
+    margin-right: 10px;
+}
+
+.detail-group {
+    background-color: var(--bg-dark);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(157, 43, 186, 0.3);
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+}
+
+.detail-item .label {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.95rem;
+}
+
+.detail-item .value {
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+/* Style Halaman Pembayaran */
+.summary {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.summary strong {
+    color: var(--accent-color);
+}
+
+.metode-pembayaran-info {
+    margin-top: 2rem;
+}
+
+.metode-pembayaran-info h3 {
+    font-size: 1.3rem;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+}
+
+.payment-method {
+    background-color: var(--bg-dark);
+    border-radius: 8px;
+    padding: 1.5rem;
+    border: 1px solid rgba(157, 43, 186, 0.3);
+}
+
+.method-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+}
+
+.dana-icon {
+    font-size: 2.5rem;
+    color: #167ACF;
+}
+
+.payment-method h4 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--text-light);
+}
+
+.payment-details {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+    text-align: left;
+}
+
+.payment-details li {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 0.5rem;
+}
+
+.payment-details li strong {
+    color: var(--text-light);
+}
+
+.instruction {
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+}
+
+.konfirmasi-button {
+    margin-top: 2rem;
+    padding: 1.2rem;
+    font-size: 1rem;
+}
+
+.konfirmasi-button .fa-whatsapp {
+    color: #fff;
+}
+
+.note {
+    font-size: 0.8rem;
+    margin-top: 1rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+    .header {
+        padding: 1rem 1rem;
+    }
+    .navbar {
+        justify-content: center;
+    }
+    .nav-links {
+        display: none;
+    }
+    .nav-logo {
+        display: block;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text-light);
+        text-decoration: none;
+    }
+    .dashboard-hero {
+        padding: 2rem 1rem;
+    }
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    .hero-content h2 {
+        font-size: 1.5rem;
+    }
+    .circular-logo {
+        width: 100px;
+        height: 100px;
+    }
+    .circular-logo i {
+        font-size: 3rem;
+    }
+    .summary-points {
+        gap: 8px;
+        font-size: 0.8rem;
+    }
+    .tagline {
+        font-size: 0.9rem;
+    }
+    .cta-button {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+    .packages-page, .detail-produk-page, .konfirmasi-page, .pembayaran-page {
+        padding: 4rem 1rem;
+    }
+    .page-title {
+        font-size: 2rem;
+    }
+    .page-subtitle {
+        font-size: 0.9rem;
+    }
+    .group-title {
+        font-size: 1.5rem;
+    }
+    .package-grid {
+        grid-template-columns: 1fr;
+    }
+    .package-card, .detail-card, .konfirmasi-card, .pembayaran-card {
+        padding: 2rem 1rem;
+    }
+}
+/* --- Bagian Fitur (Kenapa Memilih OFCDOO?) --- */
+
+.features {
+    background-color: var(--card-bg); /* Warna latar belakang kartu yang lebih gelap */
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.features h3 {
+    font-size: 2.5rem;
+    color: var(--text-light);
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.features h3::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background-color: var(--accent-color);
+    margin: 1rem auto 0;
+    border-radius: 2px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    background-color: var(--bg-dark); /* Latar belakang kartu lebih gelap dari bagian .features */
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, background-color 0.3s ease, border 0.3s ease;
+    border: 1px solid rgba(157, 43, 186, 0.3);
+}
+
+.feature-card:hover {
+    transform: translateY(-15px);
+    background-color: #3a0040; /* Sedikit lebih terang saat di-hover */
+    border: 1px solid var(--secondary-color);
+}
+
+.feature-card .icon-feature {
+    font-size: 3.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 1.5rem;
+}
+
+.feature-card h4 {
+    font-size: 1.8rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+}
+
+.feature-card p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+}
+
+/* Responsif untuk tampilan mobile */
+@media (max-width: 768px) {
+    .features {
+        padding: 2rem 1rem;
+    }
+    .features h3 {
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+    }
+    .features-grid {
+        grid-template-columns: 1fr; /* Tampilan single column di mobile */
+        gap: 1.5rem;
+    }
+    .feature-card {
+        padding: 2rem;
+    }
+}
